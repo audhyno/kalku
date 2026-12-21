@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Calculator, FunctionSquare, Hash, Sigma, TrendingUp } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Tex } from "@/components/tex";
 import { barisan, integral, quadratic, spldv, statistik, turunan, type SolveResult, type Step } from "@/lib/math";
 
 type Topik = "kuadrat" | "spldv" | "barisan" | "statistik" | "kalkulus";
@@ -208,10 +209,10 @@ export default function Home() {
                   ))}
                 </div>
                 <label className="block">
-                  <span className="label">Fungsi polinomial (contoh: 2x^3 - 4x + 5)</span>
+                  <span className="label">Fungsi polinomial (contoh: 2x³ − 4x + 5)</span>
                   <input className="input font-mono" value={k.expr} onChange={(e) => setK((p) => ({ ...p, expr: e.target.value }))} placeholder="2x^3 - 4x + 5" />
                 </label>
-                <p className="text-[11px]" style={{ color: "var(--muted)" }}>Pakai <b>x^n</b> untuk pangkat. Contoh: 3x^2 - 2x + 1</p>
+                <p className="text-[11px]" style={{ color: "var(--muted)" }}>Pakai <b>x^n</b> untuk pangkat. Contoh: 3x² − 2x + 1</p>
               </div>
             )}
 
@@ -241,9 +242,9 @@ export default function Home() {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="card p-4" style={{ borderColor: "color-mix(in srgb, var(--accent) 45%, var(--border))", background: "color-mix(in srgb, var(--accent) 10%, var(--surface))" }}>
+                <div className="card overflow-x-auto p-4" style={{ borderColor: "color-mix(in srgb, var(--accent) 45%, var(--border))", background: "color-mix(in srgb, var(--accent) 10%, var(--surface))" }}>
                   <div className="text-[10px] font-extrabold uppercase tracking-wider" style={{ color: "var(--accent)" }}>Hasil</div>
-                  <div className="mt-1 break-words font-mono text-lg font-extrabold leading-snug">{hasil.result}</div>
+                  <Tex tex={hasil.result} display className="mt-2 block text-lg" />
                 </div>
 
                 {hasil.plot && <Plot fn={hasil.plot.fn} label={hasil.plot.label} />}
@@ -254,11 +255,11 @@ export default function Home() {
                   </h3>
                   <ol className="space-y-2">
                     {hasil.steps.map((step: Step, i: number) => (
-                      <li key={i} className="rounded-xl border p-3" style={{ background: "var(--surface-2)" }}>
+                      <li key={i} className="overflow-x-auto rounded-xl border p-3" style={{ background: "var(--surface-2)" }}>
                         <div className="text-[11px] font-extrabold uppercase tracking-wide" style={{ color: "var(--accent)" }}>
                           {i + 1}. {step.title}
                         </div>
-                        <div className="mt-1 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed">{step.detail}</div>
+                        <Tex tex={step.detail} display className="mt-1.5 block text-sm" />
                       </li>
                     ))}
                   </ol>
