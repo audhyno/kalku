@@ -111,7 +111,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1000px] px-3 pb-16 pt-4 sm:px-6">
+      <main className="mx-auto max-w-[1000px] px-3 pb-10 pt-4 sm:px-6">
         {/* Topik */}
         <section className="mb-4">
           <h2 className="mb-2 text-sm font-extrabold">Pilih topik</h2>
@@ -269,6 +269,13 @@ export default function Home() {
           </section>
         </div>
       </main>
+
+      <footer className="no-print mx-auto max-w-[1000px] px-3 pb-8 text-center text-xs sm:px-6" style={{ color: "var(--muted)" }}>
+        Dibuat oleh{" "}
+        <a href="https://audhyno.vercel.app" className="underline underline-offset-2" target="_blank" rel="noopener">
+          Dude Audhyno Danarto
+        </a>
+      </footer>
     </div>
   );
 }
